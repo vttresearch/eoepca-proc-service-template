@@ -137,6 +137,8 @@ class EoepcaCalrissianRunnerExecutionHandler(ExecutionHandler):
 
             # Log username outcome
             if self.username:
+                # Remove special characters from user name
+                self.username = slugify(self.username, max_length=32).replace('-','')
                 logger.info(f"Using username {self.username} from {username_source}")
             else:
                 logger.warning("Unable to determine username")
